@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "package_id": "com.gamehub.stardew.tractor_mod",
+  "kind": "mod",
+  "version": "1.0.0",
+  "name": "Tractor Mod (GameHub)",
+  "description": "Toggle Tractor Mode to gain a speed boost and automatically apply equipped tools, seeds, and fertilizers across a configurable tile radius in Stardew Valley 1.6.",
+  "authors": [
+    "Pathoschild",
+    "GameHub Mod Team"
+  ],
+  "game": {
+    "id": "steam:413150",
+    "versions": [
+      "1.6.*"
+    ]
+  },
+  "environment": {
+    "game_os": [
+      "windows"
+    ],
+    "arches": [
+      "x64"
+    ]
+  },
+  "requires_interfaces": {
+    "gamehub.plugin": "^1.0.0",
+    "gamehub.writeback": "^1.0.0"
+  },
+  "uses": {
+    "gamehub.plugin": [
+      {
+        "entry": "TractorMod.ghmod.dll",
+        "kind": "managed",
+        "enabled_by_default": true,
+        "config_file": "config.json"
+      }
+    ],
+    "gamehub.writeback": [
+      {
+        "path": "GameHubMods/com.gamehub.stardew.tractor_mod/config.json",
+        "root": "game_dir",
+        "persist": true
+      }
+    ]
+  }
+}

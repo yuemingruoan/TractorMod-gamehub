@@ -1,0 +1,18 @@
+{
+  "Distance": 1,
+  "TractorSpeed": 4.0,
+  "SummonKey": "Backspace",
+  "HoldToActivateKey": "None",
+  "EnableGamepadShortcut": true,
+  "TicksBetweenSweeps": 15,
+  "InfiniteWateringCan": true,
+  "AutoHarvestCrops": true,
+  "ClearDebris": true,
+  "ChopLiveTrees": false,
+  "ClearResourceClumps": true,
+  "ClearTilledDirt": true,
+  "TillDirtAndDigSpots": true,
+  "HarvestForageAndBushes": true,
+  "PlantSeedsAndFertilizer": true,
+  "ShowActiveIndicator": true
+}
