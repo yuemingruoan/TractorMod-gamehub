@@ -2,9 +2,9 @@
   "schema_version": 1,
   "package_id": "com.gamehub.stardew.tractor_mod",
   "kind": "mod",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "Tractor Mod (GameHub)",
-  "description": "Toggle Tractor Mode to gain a speed boost and automatically apply equipped tools, seeds, and fertilizers across a configurable tile radius in Stardew Valley 1.6.",
+  "description": "Press Backspace (or gamepad LB+B — no Tractor Garage required) to toggle Tractor Mode for a speed boost and automatic 3x3+ radius farming with equipped tools, seeds, and fertilizers in Stardew Valley 1.6.",
   "authors": ["Pathoschild", "时雨"],
   "game": {
     "id": "steam:413150",
@@ -22,6 +22,7 @@
   },
   "requires_interfaces": {
     "gamehub.plugin": "^1.0.0",
+    "gamehub.assets": "^1.0.0",
     "gamehub.writeback": "^1.0.0"
   },
   "uses": {
@@ -31,6 +32,12 @@
         "kind": "managed",
         "enabled_by_default": true,
         "config_file": "config.json"
+      }
+    ],
+    "gamehub.assets": [
+      {
+        "dir": "i18n",
+        "mount": "i18n"
       }
     ],
     "gamehub.writeback": [

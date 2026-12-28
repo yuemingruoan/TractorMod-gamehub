@@ -1,0 +1,8 @@
+{
+  "hud.badge": "拖拉机模式已开启  {0}x{0}",
+  "hud.toast.on": "拖拉机模式已开启（{0}x{0} 范围，移速 +{1}）",
+  "hud.toast.off": "拖拉机模式已关闭",
+  "buff.source": "拖拉机模式",
+  "buff.name": "拖拉机模式",
+  "buff.description": "拖拉机生效中（移速 +{0}）"
+}

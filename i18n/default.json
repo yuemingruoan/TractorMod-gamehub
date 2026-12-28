@@ -1,0 +1,8 @@
+{
+  "hud.badge": "TRACTOR ON  {0}x{0}",
+  "hud.toast.on": "Tractor Mode ON ({0}x{0}, +{1} speed)",
+  "hud.toast.off": "Tractor Mode OFF",
+  "buff.source": "Tractor Mode",
+  "buff.name": "Tractor Mode",
+  "buff.description": "Tractor active (+{0} speed)"
+}

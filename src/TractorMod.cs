@@ -24,6 +24,7 @@ public sealed class TractorMod : IGameHubMod
     public void Initialize(IGameHubHost host)
     {
         _host = host ?? throw new ArgumentNullException(nameof(host));
+        ModI18n.Initialize(host.ModDirectory);
         LoadConfig();
 
         _host.Events.ButtonPressed += OnButtonPressed;
@@ -234,7 +235,7 @@ public sealed class TractorMod : IGameHubMod
             return;
 
         int gridSize = Math.Clamp(_config.Distance, 0, 15) * 2 + 1;
-        string label = $"TRACTOR ON  {gridSize}x{gridSize}";
+        string label = ModI18n.Format("hud.badge", "TRACTOR ON  {0}x{0}", gridSize);
         Vector2 textSize = Game1.smallFont.MeasureString(label);
 
         const int padX = 12;
@@ -284,9 +285,10 @@ public sealed class TractorMod : IGameHubMod
         if (announce && Game1.hasLoadedGame)
         {
             int gridSize = Math.Clamp(_config.Distance, 0, 15) * 2 + 1;
+            string speedText = _config.TractorSpeed.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
             string message = enabled
-                ? $"Tractor Mode ON ({gridSize}x{gridSize}, +{_config.TractorSpeed:0.#} speed)"
-                : "Tractor Mode OFF";
+                ? ModI18n.Format("hud.toast.on", "Tractor Mode ON ({0}x{0}, +{1} speed)", gridSize, speedText)
+                : ModI18n.Get("hud.toast.off", "Tractor Mode OFF");
 
             Game1.addHUDMessage(new HUDMessage(message) { noIcon = true, timeLeft = 2200f });
             Game1.playSound(enabled ? "bigSelect" : "bigDeSelect");
@@ -299,17 +301,18 @@ public sealed class TractorMod : IGameHubMod
         var effects = new BuffEffects();
         effects.Speed.Value = _config.TractorSpeed;
 
+        string speedText = _config.TractorSpeed.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
         var buff = new Buff(
             id: SpeedBuffId,
             source: "TractorMod",
-            displaySource: "Tractor Mode",
+            displaySource: ModI18n.Get("buff.source", "Tractor Mode"),
             duration: Buff.ENDLESS,
             iconTexture: null,
             iconSheetIndex: -1,
             effects: effects,
             isDebuff: false,
-            displayName: "Tractor Mode",
-            description: $"Tractor active (+{_config.TractorSpeed:0.#} speed)")
+            displayName: ModI18n.Get("buff.name", "Tractor Mode"),
+            description: ModI18n.Format("buff.description", "Tractor active (+{0} speed)", speedText))
         {
             visible = false
         };
